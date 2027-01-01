@@ -292,7 +292,7 @@ pub struct Ratio {
 
 impl Ratio {
     pub fn pct(&self) -> Option<f64> {
-        (self.total > 0).then(|| 100.0 * self.hits as f64 / self.total as f64)
+        (self.total > 0).then_some(100.0 * self.hits as f64 / self.total as f64)
     }
 
     pub fn display(&self) -> String {
